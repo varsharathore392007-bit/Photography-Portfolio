@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <img src="img.jpg" alt="" class="images">
+        <div class="content">
+            <h1 class="heading">LOGIN</h1>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <span class="error"></span>
+            <label for="pass">Password</label>
+            <input type="password" id="pass" placeholder="Enter your password">
+            <span class="error"></span>
+            <button onclick="submitForm()">LOGIN</button>
+            <a href="signup.html">Create an account</a>
+        </div>
+    </div>
+    <script>
+        function submitForm(){
+            const emailInput = document.getElementById("email");
+            const emailValue = emailInput.value.trim();
+            const errors = document.getElementsByClassName("error");
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            
+            // Clear previous errors
+            for (let i = 0; i < errors.length; i++) {
+                errors[i].innerHTML = "";
+            }
+
+            var isValid = true;
+            
+            // --- 1. Email Validation and Local Storage Check ---
+            if(emailValue === ""){
+                errors[0].innerHTML="Required field";
+                isValid = false;
+            }else if(!emailPattern.test(emailValue)){
+                errors[0].innerHTML="Enter valid email";
+                isValid = false;
+            } else {
+                // *** CODE ADDED: CHECKING AGAINST LOCAL STORAGE ***
+                const storedEmail = localStorage.getItem('userEmail');
+                
+                if (storedEmail) {
+                    // Check if the entered email matches the stored one
+                    if (emailValue !== storedEmail) {
+                        errors[0].innerHTML = "Email not registered. Please check or sign up.";
+                        isValid = false;
+                    }
+                } else {
+                    // Case where Local Storage is empty (user hasn't signed up yet)
+                    errors[0].innerHTML = "No account found. Please sign up first.";
+                    isValid = false;
+                }
+                // ************************************************
+            }
+
+            // --- 2. Password Validation ---
+            const passwordInput = document.getElementById("pass");
+            const valuePass = passwordInput.value.trim();
+            if(valuePass === ""){
+                errors[1].innerHTML="Required field";
+                isValid = false;
+            }else if(valuePass.length < 6){
+                errors[1].innerHTML="Entered password is short";
+                isValid = false;
+            }
+            
+            // --- 3. Submission Logic ---
+            if(isValid){
+                // In a real app, you would also validate the password here/on the server
+                alert("LOGGED IN SUCCESSFUL!");
+                
+                // Clear inputs after successful submission
+                emailInput.value = "";
+                passwordInput.value="";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGNUP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="height: 90vh;" class="container">
+        <img src="img2.jpg" alt="" class="images">
+        <div class="content">
+            <h1 class="heading" style="font-size: 4rem;">SIGNUP</h1>
+
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <span class="error"></span>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <span class="error"></span>
+            <label for="pass">Password</label>
+            <input type="password" id="pass" placeholder="Enter your password">
+            <span class="error"></span>
+            <button onclick="submitForm()" style="margin: 10px;">SIGNUP</button>
+            <a href="index.html">Already have an account</a>
+
+            <script>
+        function submitForm(){
+            const errors = document.getElementsByClassName("error");
+            
+            // --- 1. Reset Errors and Validity Flag ---
+            let isValid = true;
+            for (let i = 0; i < errors.length; i++) {
+                errors[i].innerHTML = "";
+            }
+
+            // --- 2. Name Validation ---
+            const nameInput = document.getElementById("name");
+            const name = nameInput.value.trim();
+            if(name === ""){
+                errors[0].innerHTML="Required field";
+                isValid = false;
+            }
+
+            // --- 3. Email Validation ---
+            const emailInput = document.getElementById("email");
+            const emailValue = emailInput.value.trim();
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if(emailValue === ""){
+                errors[1].innerHTML="Required field";
+                isValid = false;
+            }else if(!emailPattern.test(emailValue)){
+                errors[1].innerHTML="Enter valid email";
+                isValid = false;
+            }
+
+            // --- 4. Password Validation (ID is 'pass') ---
+            const passwordInput = document.getElementById("pass");
+            const valuePass = passwordInput.value.trim();
+            if(valuePass === ""){
+                errors[2].innerHTML="Required field";
+                isValid = false;
+            }else if(valuePass.length < 6){
+                errors[2].innerHTML="Entered password is short";
+                isValid = false;
+            }
+            
+            // --- 5. Submission and Local Storage Logic (Addition Here) ---
+            if(isValid){
+                // *** CODE ADDED TO STORE EMAIL IN LOCAL STORAGE ***
+                localStorage.setItem('userEmail', emailValue);
+                // ************************************************
+                
+                alert("SIGNUP SUCCESSFUL!");
+
+                // Clear input fields after successful submission
+                nameInput.value = "";
+                emailInput.value = "";
+                passwordInput.value="";
+            }
+        }
+    </script>
+        </div>
+    </div>
+</body>
+</html>
